@@ -10,7 +10,7 @@ void main() {
     expect(products.length, 6);
     expect(products.first.id, 'VL001');
     expect(products.first.name, 'Linen Tailored Blazer');
-    expect(products.first.price, 89.90);
+    expect(products.first.price, 3499.90);
     expect(products.first.isInStock, isTrue);
   });
 
