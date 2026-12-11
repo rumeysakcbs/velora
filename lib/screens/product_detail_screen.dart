@@ -81,10 +81,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             children: [
               AspectRatio(
                 aspectRatio: 4 / 5,
-                child: Container(
-                  color: AppColors.white,
-                  child: Image.asset(product.image, fit: BoxFit.contain),
-                ),
+                child: Image.asset(product.image, fit: BoxFit.contain),
               ),
 
               Padding(

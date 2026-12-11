@@ -21,10 +21,7 @@ class ProductCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Container(
-                  color: AppColors.white,
-                  child: Image.asset(product.image, fit: BoxFit.contain),
-                ),
+                Image.asset(product.image, fit: BoxFit.cover),
                 if (product.isNew)
                   Positioned(
                     top: 10,

@@ -29,11 +29,10 @@ class CartItemCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
+          SizedBox(
             width: 100,
             height: 135,
-            color: AppColors.white,
-            child: Image.asset(item.product.image, fit: BoxFit.contain),
+            child: Image.asset(item.product.image, fit: BoxFit.cover),
           ),
 
           const SizedBox(width: 16),
