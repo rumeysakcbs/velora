@@ -60,6 +60,8 @@ flutter:
 
   assets:
     - assets/data/products.json
+    - assets/images/products/
+    - assets/images/banners/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
