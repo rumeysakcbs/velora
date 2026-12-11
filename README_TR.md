@@ -20,9 +20,9 @@ VELORA, Flutter Mini Katalog Uygulaması ödevi kapsamında geliştirilmiş eği
 
 | Ana sayfa | Ürün detayı |
 | :---: | :---: |
-| <img src="docs/screenshots/01_home_screen.webp" width="260" alt="Ana sayfa"> | <img src="docs/screenshots/02_product_detail.webp" width="260" alt="Ürün detayı"> |
+| <img src="docs/screenshots/01_home_screen.png" width="260" alt="Ana sayfa"> | <img src="docs/screenshots/02_product_detail.png" width="260" alt="Ürün detayı"> |
 | **Ürün seçenekleri** | **Alışveriş sepeti** |
-| <img src="docs/screenshots/03_product_options.webp" width="260" alt="Ürün seçenekleri"> | <img src="docs/screenshots/04_shopping_bag.webp" width="260" alt="Alışveriş sepeti"> |
+| <img src="docs/screenshots/03_product_options.png" width="260" alt="Ürün seçenekleri"> | <img src="docs/screenshots/04_shopping_bag.png" width="260" alt="Alışveriş sepeti"> |
 
 ## Geliştirme ortamı
 

@@ -20,9 +20,9 @@ VELORA is an educational mobile application developed for the Flutter Mini Catal
 
 | Home | Product detail |
 | :---: | :---: |
-| <img src="docs/screenshots/01_home_screen.webp" width="260" alt="Home screen"> | <img src="docs/screenshots/02_product_detail.webp" width="260" alt="Product detail"> |
+| <img src="docs/screenshots/01_home_screen.png" width="260" alt="Home screen"> | <img src="docs/screenshots/02_product_detail.png" width="260" alt="Product detail"> |
 | **Product options** | **Shopping bag** |
-| <img src="docs/screenshots/03_product_options.webp" width="260" alt="Product options"> | <img src="docs/screenshots/04_shopping_bag.webp" width="260" alt="Shopping bag"> |
+| <img src="docs/screenshots/03_product_options.png" width="260" alt="Product options"> | <img src="docs/screenshots/04_shopping_bag.png" width="260" alt="Shopping bag"> |
 
 ## Development environment
 
