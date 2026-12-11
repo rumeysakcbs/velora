@@ -40,15 +40,18 @@ class CollectionBanner extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
+
                       const Text(
                         'The Timeless\nCollection.',
                         style: TextStyle(
-                          fontSize: 26,
-                          height: 1.15,
-                          fontWeight: FontWeight.w400,
+                          fontFamily: 'CormorantGaramond',
+                          fontSize: 30,
+                          height: 1.05,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.charcoal,
                         ),
                       ),
+
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: onShopPressed,

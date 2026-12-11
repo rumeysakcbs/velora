@@ -28,22 +28,25 @@ class AppTheme {
         centerTitle: true,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w500,
-          letterSpacing: 5,
+          fontFamily: 'CormorantGaramond',
+          fontSize: 30,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 6,
           color: AppColors.charcoal,
         ),
       ),
 
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w500,
+          fontFamily: 'CormorantGaramond',
+          fontSize: 36,
+          fontWeight: FontWeight.w600,
           color: AppColors.charcoal,
         ),
         headlineMedium: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w500,
+          fontFamily: 'CormorantGaramond',
+          fontSize: 30,
+          fontWeight: FontWeight.w600,
           color: AppColors.charcoal,
         ),
         titleMedium: TextStyle(
