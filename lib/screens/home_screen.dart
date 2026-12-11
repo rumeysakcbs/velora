@@ -7,6 +7,7 @@ import '../widgets/category_selector.dart';
 import '../widgets/collection_banner.dart';
 import '../widgets/product_card.dart';
 import '../widgets/search_bar_widget.dart';
+import 'product_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -186,8 +187,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           return ProductCard(
                             product: product,
                             onTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(product.name)),
+                              Navigator.pushNamed(
+                                context,
+                                ProductDetailScreen.routeName,
+                                arguments: product,
                               );
                             },
                           );

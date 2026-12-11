@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'screens/home_screen.dart';
 
@@ -16,6 +17,7 @@ class VeloraApp extends StatelessWidget {
       title: 'VELORA',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      onGenerateRoute: AppRoutes.generateRoute,
       home: const HomeScreen(),
     );
   }
