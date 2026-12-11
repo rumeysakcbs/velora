@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/product.dart';
 import '../../screens/product_detail_screen.dart';
+import '../../screens/cart_screen.dart';
 
 class AppRoutes {
   AppRoutes._();
@@ -22,6 +23,12 @@ class AppRoutes {
           builder: (context) => const Scaffold(
             body: Center(child: Text('Invalid product information.')),
           ),
+        );
+
+      case CartScreen.routeName:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => const CartScreen(),
         );
 
       default:

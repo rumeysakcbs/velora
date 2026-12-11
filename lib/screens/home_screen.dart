@@ -8,6 +8,7 @@ import '../widgets/collection_banner.dart';
 import '../widgets/product_card.dart';
 import '../widgets/search_bar_widget.dart';
 import 'product_detail_screen.dart';
+import '../widgets/cart_icon_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -90,12 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('VELORA'),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Icon(Icons.shopping_bag_outlined),
-          ),
-        ],
+        actions: const [CartIconButton()],
       ),
       body: SafeArea(
         child: _isLoading

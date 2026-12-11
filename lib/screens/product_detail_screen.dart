@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_colors.dart';
 import '../core/utils/price_formatter.dart';
 import '../models/product.dart';
+import '../state/cart_scope.dart';
+import '../widgets/cart_icon_button.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   static const String routeName = '/product-detail';
@@ -44,8 +46,21 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       return;
     }
 
+    final cart = CartScope.read(context);
+
+    final added = cart.addItem(
+      product: widget.product,
+      size: _selectedSize!,
+      color: _selectedColor!,
+    );
+
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${widget.product.name} — Size: $_selectedSize')),
+      SnackBar(
+        content: Text(
+          added ? 'Added to your shopping bag.' : 'Stock limit reached.',
+        ),
+        duration: const Duration(seconds: 2),
+      ),
     );
   }
 
@@ -54,7 +69,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final product = widget.product;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('VELORA')),
+      appBar: AppBar(
+        title: const Text('VELORA'),
+        actions: const [CartIconButton()],
+      ),
 
       body: SafeArea(
         child: SingleChildScrollView(
