@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 import '../constants/app_colors.dart';
 
 class AppTheme {
@@ -64,13 +64,8 @@ class AppTheme {
           foregroundColor: AppColors.white,
           elevation: 0,
           minimumSize: const Size(0, 52),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 16,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           textStyle: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
