@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_colors.dart';
 import '../models/product.dart';
 import '../services/product_service.dart';
+import '../widgets/cart_icon_button.dart';
 import '../widgets/category_selector.dart';
 import '../widgets/collection_banner.dart';
 import '../widgets/product_card.dart';
 import '../widgets/search_bar_widget.dart';
 import 'product_detail_screen.dart';
-import '../widgets/cart_icon_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,9 +24,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String _searchQuery = '';
 
   bool _isLoading = true;
-  bool _showAllProducts = false;
-
   String? _errorMessage;
+
+  final GlobalKey _collectionKey = GlobalKey();
 
   @override
   void initState() {
@@ -56,31 +56,59 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   List<String> get _categories {
-    return ['All', ..._products.map((product) => product.category).toSet()];
+    const preferredOrder = [
+      'Dresses',
+      'Tops',
+      'Trousers',
+      'Outerwear',
+      'Shoes',
+      'Accessories',
+    ];
+
+    final availableCategories = _products
+        .map((product) => product.category)
+        .toSet();
+
+    return [
+      'All',
+      ...preferredOrder.where(availableCategories.contains),
+      ...availableCategories.where(
+        (category) => !preferredOrder.contains(category),
+      ),
+    ];
   }
 
   List<Product> get _filteredProducts {
+    final query = _searchQuery.toLowerCase().trim();
+
     return _products.where((product) {
       final matchesCategory =
           _selectedCategory == 'All' || product.category == _selectedCategory;
 
-      final matchesSearch = product.name.toLowerCase().contains(
-        _searchQuery.toLowerCase().trim(),
-      );
+      final matchesSearch = product.name.toLowerCase().contains(query);
 
-      final matchesFeatured =
-          _showAllProducts ||
-          _selectedCategory != 'All' ||
-          _searchQuery.trim().isNotEmpty ||
-          product.isFeatured;
-
-      return matchesCategory && matchesSearch && matchesFeatured;
+      return matchesCategory && matchesSearch;
     }).toList();
   }
 
   void _showCollection() {
     setState(() {
-      _showAllProducts = true;
+      _selectedCategory = 'All';
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final collectionContext = _collectionKey.currentContext;
+
+      if (collectionContext != null) {
+        Scrollable.ensureVisible(
+          collectionContext,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+          alignment: 0.05,
+        );
+      }
     });
   }
 
@@ -93,6 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('VELORA'),
         actions: const [CartIconButton()],
       ),
+
       body: SafeArea(
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
@@ -110,9 +139,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         });
                       },
                     ),
+
                     const SizedBox(height: 20),
 
                     CollectionBanner(onShopPressed: _showCollection),
+
                     const SizedBox(height: 24),
 
                     CategorySelector(
@@ -124,30 +155,25 @@ class _HomeScreenState extends State<HomeScreen> {
                         });
                       },
                     ),
+
                     const SizedBox(height: 24),
 
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      key: _collectionKey,
                       children: [
                         Expanded(
                           child: Text(
-                            _selectedCategory != 'All'
-                                ? _selectedCategory
-                                : _showAllProducts ||
-                                      _searchQuery.trim().isNotEmpty
+                            _selectedCategory == 'All'
                                 ? 'The Collection'
-                                : 'Featured Pieces',
+                                : _selectedCategory,
                             style: Theme.of(context).textTheme.headlineMedium,
                           ),
                         ),
-                        TextButton(
-                          onPressed: () {
-                            setState(() {
-                              _showAllProducts = !_showAllProducts;
-                            });
-                          },
-                          child: Text(
-                            _showAllProducts ? 'Featured' : 'View all',
+                        Text(
+                          '${products.length} items',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.muted,
                           ),
                         ),
                       ],
