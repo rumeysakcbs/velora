@@ -1,0 +1,81 @@
+
+[
+  {
+    "id": "VL001",
+    "name": "Linen Tailored Blazer",
+    "description": "A timeless tailored blazer crafted for effortless elegance.",
+    "category": "Outerwear",
+    "price": 89.90,
+    "image": "assets/images/products/linen_blazer.jpg",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["#D8CDBF", "#242424"],
+    "stock": 25,
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "VL002",
+    "name": "Satin Midi Dress",
+    "description": "A softly flowing satin dress with a refined silhouette.",
+    "category": "Dresses",
+    "price": 79.90,
+    "image": "assets/images/products/satin_dress.jpg",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["#F5F2EB", "#A69582"],
+    "stock": 18,
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "VL003",
+    "name": "Wide Leg Trousers",
+    "description": "Relaxed tailoring meets modern sophistication.",
+    "category": "Trousers",
+    "price": 59.90,
+    "image": "assets/images/products/wide_leg_trousers.jpg",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["#242424", "#D8CDBF"],
+    "stock": 32,
+    "isFeatured": true,
+    "isNew": false
+  },
+  {
+    "id": "VL004",
+    "name": "Classic Cotton Shirt",
+    "description": "A crisp cotton shirt designed for everyday versatility.",
+    "category": "Tops",
+    "price": 39.90,
+    "image": "assets/images/products/cotton_shirt.jpg",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["#FFFFFF", "#D8CDBF"],
+    "stock": 40,
+    "isFeatured": false,
+    "isNew": false
+  },
+  {
+    "id": "VL005",
+    "name": "Minimal Leather Loafers",
+    "description": "Elegant loafers with a clean and timeless design.",
+    "category": "Shoes",
+    "price": 69.90,
+    "image": "assets/images/products/leather_loafers.jpg",
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "colors": ["#242424", "#A69582"],
+    "stock": 20,
+    "isFeatured": true,
+    "isNew": false
+  },
+  {
+    "id": "VL006",
+    "name": "Structured Mini Bag",
+    "description": "A minimalist handbag for refined everyday styling.",
+    "category": "Accessories",
+    "price": 49.90,
+    "image": "assets/images/products/mini_bag.jpg",
+    "sizes": ["One Size"],
+    "colors": ["#A69582", "#242424"],
+    "stock": 15,
+    "isFeatured": false,
+    "isNew": true
+  }
+]
